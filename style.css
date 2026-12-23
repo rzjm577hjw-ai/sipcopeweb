@@ -1,0 +1,44 @@
+:root{color-scheme:light dark;--fondo:#f3f6f4;--sup:#fff;--tinta:#14241f;--suave:#566a63;--borde:#b9c7c1;--marca:#0b6b54;--sobre:#fff;--rojo:#b3261e}
+@media(prefers-color-scheme:dark){:root{--fondo:#0e1a17;--sup:#182823;--tinta:#e8f1ed;--suave:#a3b7af;--borde:#3f554d;--marca:#5fd0ae;--sobre:#06231b;--rojo:#c9352c}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:#12312b;color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 14px}
+h1{font-size:1.1rem;margin:0}
+.estado{font-size:.9rem;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.estado::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#9aa9a3}
+.estado[data-tipo=ok]::before{background:#4ade9c}.estado[data-tipo=espera]::before{background:#f5c451}.estado[data-tipo=error]::before{background:#ff7a70}
+main{max-width:400px;margin:0 auto;padding:24px 20px 40px}
+form,section{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--suave)}
+input{font:inherit;font-size:1rem;color:var(--tinta);background:var(--sup);border:1px solid var(--borde);border-radius:8px;padding:12px;width:100%;min-width:0}
+details{display:block}summary{cursor:pointer;padding:8px 0}details label{margin-top:12px}
+.check{flex-direction:row;align-items:center;gap:10px;color:var(--tinta)}.check input{width:20px;height:20px;flex:none;accent-color:var(--marca)}
+button{font:inherit;font-weight:600;min-height:48px;border-radius:8px;border:1px solid var(--borde);background:var(--sup);color:var(--tinta);cursor:pointer;touch-action:manipulation}
+button:active{filter:brightness(.92)}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+.principal{background:var(--marca);border-color:var(--marca);color:var(--sobre)}
+.colgar{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.texto{background:none;border:0;color:var(--suave)}
+button[aria-pressed=true],button[aria-expanded=true]{border-color:var(--marca);box-shadow:inset 0 0 0 1px var(--marca)}
+#destino{font-size:1.5rem;text-align:center}
+.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teclas button{min-height:60px;font-size:1.4rem;font-weight:500}
+.aviso{margin:0 0 20px;padding:12px 14px;border:1px solid var(--rojo);border-radius:8px;background:var(--sup)}
+#llamada{text-align:center;padding-top:24px}#llamada p{margin:0}
+.fase{color:var(--suave)}.con{font-size:2rem;font-weight:650;line-height:1.2;overflow-wrap:anywhere}.tiempo{font-size:1.25rem;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0;padding:16px;background:var(--sup);border:1px solid var(--borde);border-radius:8px;text-align:left}
+dt{font-size:.85rem;color:var(--suave)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acciones .colgar,.acciones #responder,.acciones #verTonos{grid-column:1/-1}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mesa{display:flex;flex-direction:column;gap:14px;text-align:left}
+fieldset{margin:0;min-width:0;padding:12px 16px 14px;background:var(--sup);border:1px solid var(--borde);border-radius:8px}
+legend{padding:0 6px;margin-left:-6px;font-weight:650}
+.vu{position:relative;height:20px;border-radius:4px;background:#26332f;overflow:hidden}
+.vu i{position:absolute;inset:0;background:linear-gradient(90deg,#2fbf71 0 70%,#f2c230 70% 90%,#f0483e 90%);clip-path:inset(0 100% 0 0)}
+.vu b{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-2px;background:#fff}
+.escala{display:flex;justify-content:space-between;font-size:.75rem;color:var(--suave);margin-top:3px;font-variant-numeric:tabular-nums}
+.mando{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:12px}
+.mando output{color:var(--tinta);font-weight:600;font-variant-numeric:tabular-nums}
+.mando input{grid-column:1/-1;padding:0;height:36px;border:0;background:none;accent-color:var(--marca)}
+.envio{min-height:56px}
+.envio[aria-pressed=true]{background:#f2c230;border-color:#f2c230;color:#231b00;box-shadow:none}
+#llamada{padding-top:0}

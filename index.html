@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss: ws://localhost:*; img-src 'self' data:; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#12312b">
+<title>Cliente SIP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Cliente SIP</h1>
+  <span id="estado" class="estado" data-tipo="off" role="status">Sin conectar</span>
+</header>
+<main>
+  <p id="aviso" class="aviso" role="alert" hidden></p>
+
+  <form id="acceso" autocomplete="on">
+    <label>Servidor WebSocket
+      <input id="servidor" type="url" placeholder="wss://sip.cope.es" required></label>
+    <label>Dominio SIP
+      <input id="dominio" placeholder="sip.cope.es" autocapitalize="none" required></label>
+    <label>Usuario o extensión
+      <input id="usuario" autocomplete="username" autocapitalize="none" required></label>
+    <label>Contraseña
+      <input id="clave" type="password" autocomplete="current-password" required></label>
+    <details>
+      <summary>Opciones avanzadas</summary>
+      <label>Usuario de autenticación, si es distinto
+        <input id="authUser" autocapitalize="none"></label>
+      <label>Nombre para mostrar
+        <input id="nombre"></label>
+      <label>Servidor STUN
+        <input id="stun" placeholder="stun:servidor:3478" autocapitalize="none"></label>
+      <label class="check"><input id="soloOpus" type="checkbox" checked> Permitir solo Opus, sin recurrir a G.711</label>
+      <label class="check"><input id="procesado" type="checkbox"> Cancelar eco y ruido (si no usas auriculares)</label>
+    </details>
+    <button class="principal" type="submit">Conectar</button>
+  </form>
+
+  <section id="marcador" hidden>
+    <label class="oculto" for="destino">Número o dirección SIP</label>
+    <input id="destino" inputmode="tel" placeholder="Número o extensión" autocomplete="off" autocapitalize="none">
+    <div id="teclas" class="teclas"></div>
+    <button id="llamar" class="principal" type="button">Llamar</button>
+    <button id="salir" class="texto" type="button">Desconectar</button>
+  </section>
+
+  <section id="llamada" hidden>
+    <p id="fase" class="fase" role="status"></p>
+    <p id="con" class="con"></p>
+    <p id="tiempo" class="tiempo">00:00</p>
+    <div id="mesa" class="mesa" hidden>
+      <fieldset>
+        <legend>Mi micrófono</legend>
+        <div class="vu" id="vuMic" role="meter" aria-label="Nivel de mi micrófono" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60"><i></i><b></b></div>
+        <div class="escala" aria-hidden="true"><span>-60</span><span>-40</span><span>-20</span><span>0 dB</span></div>
+        <label class="mando"><span>Volumen en auriculares</span><output id="volMicTxt"></output>
+          <input id="volMic" type="range" min="0" max="150" step="1" value="0"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Retorno</legend>
+        <div class="vu" id="vuRet" role="meter" aria-label="Nivel del retorno" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60"><i></i><b></b></div>
+        <div class="escala" aria-hidden="true"><span>-60</span><span>-40</span><span>-20</span><span>0 dB</span></div>
+        <label class="mando"><span>Volumen en auriculares</span><output id="volRetTxt"></output>
+          <input id="volRet" type="range" min="0" max="150" step="1" value="100"></label>
+        <label class="mando"><span>Buffer de recepción</span><output id="bufferTxt"></output>
+          <input id="buffer" type="range" min="0" max="2000" step="20" value="0"></label>
+      </fieldset>
+    </div>
+    <button id="silencio" class="envio" type="button" aria-pressed="false" hidden>Dejar de enviar audio</button>
+    <dl id="medidas" hidden>
+      <div><dt>Códec</dt><dd id="codec">–</dd></div>
+      <div><dt>Envío</dt><dd id="envio">–</dd></div>
+      <div><dt>Recepción</dt><dd id="recepcion">–</dd></div>
+      <div><dt>Pérdida</dt><dd id="perdida">–</dd></div>
+      <div><dt>Buffer real</dt><dd id="bufferReal">–</dd></div>
+    </dl>
+    <div id="tonos" class="teclas" hidden></div>
+    <div class="acciones">
+      <button id="verTonos" type="button" aria-expanded="false" hidden>Teclado</button>
+      <button id="responder" class="principal" type="button" hidden>Responder</button>
+      <button id="colgar" class="colgar" type="button">Colgar</button>
+    </div>
+  </section>
+</main>
+<audio id="remoto" autoplay muted></audio>
+<script src="vendor/jssip.min.js"></script>
+<script src="config.js"></script>
+<script src="opus.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
